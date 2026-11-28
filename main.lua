@@ -230,13 +230,12 @@ end
 
 -- CHECKLIST
 local checked = {}
-
 local function Checklist(name)
-    Button("[ ] " .. name, function()
+    local button = Button("[ ] " .. name, function()
         checked[name] = not checked[name]
-    end).MouseButton1Click:Connect(function()
-        -- Checklist state is stored for this session.
     end)
+
+    return button
 end
 
 -- DASHBOARD
